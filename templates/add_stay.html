@@ -1,22 +1,32 @@
-<form action="/add_stay" method="post">
-    <nav>
-        <a href="/">Hjem</a>
-    </nav>
-    <label for="pet">Velg eksisterende kjæledyr:</label>
-    <select name="pet" id="pet" required>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-    </select>
-    <label for="room">Velg eksisterende rom:</label>
-    <select name="room" id="room" required>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-    </select>
-    <label for="checkIn">Velg innsjekkingsdato</label>
-    <input type="date" name="checkIn" id="checkIn" required>
-    <label for="checkOut">Velg utsjekkingsdato</label>
-    <input type="date" name="checkOut" id="checkOut" required>
-    <button>Send inn skjema</button>
-</form>
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Legg til opphold</title>
+</head>
+<body>
+    <form action="/add_stay" method="post">
+        <nav>
+            <a href="/">Hjem</a>
+        </nav>
+        <f1>Legg til opphold</f1>
+        <label for="pet">Velg eksisterende kjæledyr:</label>
+        <select name="pet" id="pet" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <label for="room">Velg eksisterende rom:</label>
+        <select name="room" id="room" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <label for="checkIn">Velg innsjekkingsdato</label>
+        <input type="date" name="checkIn" id="checkIn" required>
+        <label for="checkOut">Velg utsjekkingsdato</label>
+        <input type="date" name="checkOut" id="checkOut" required>
+        <button>Send inn skjema</button>
+    </form>
+</body>
+</html>

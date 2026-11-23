@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Rediger opphold</title>
 </head>
 <body>
+    <form action="/edit_stay" method="post">
+        <nav>
+            <a href="/">Hjem</a>
+        </nav>
+        <h1>Rediger opphold</h1>
+        <label for="pet">Endre kjæledyr:</label>
+        <select name="pet" id="pet" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <label for="room">Endre rom:</label>
+        <select name="room" id="room" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <label for="checkIn">Rediger innsjekkingsdato</label>
+        <input type="date" name="checkIn" id="checkIn" required>
+        <label for="checkOut">Rediger utsjekkingsdato</label>
+        <input type="date" name="checkOut" id="checkOut" required>
+        <button>Lagre endringer</button>
+    </form>
 
+    <form method="post"> <!--Legg til action her-->
+        <button>Slett opphold</button>
+        <!--Legg til en "er du sikker på at du skal slette"-boks som kommer opp om man skal slette noe-->
+    </form>
 </body>
 </html>
