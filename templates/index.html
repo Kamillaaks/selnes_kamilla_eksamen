@@ -21,6 +21,16 @@
                 <th>Utsjekk</th>
                 <th>Handling</th>
             </tr>
+                {% for stay_id, check_in, check_out, pet_name, owner_name, room_number in stays %}
+                <tr>
+                    <td>{{ pet_name }}</td>
+                    <td>{{ owner_name }}</td>
+                    <td>{{ room_number }}</td>
+                    <td>{{ check_in }}</td>
+                    <td>{{ check_out }}</td>
+                    <td>{{ stay_id }}</td>
+                </tr>
+                {% endfor %}
         </table>
     </section>
 </body>
