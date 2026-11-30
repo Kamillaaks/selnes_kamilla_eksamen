@@ -63,7 +63,7 @@ VALUES (1, '1', 'Standard', 500.00),
 INSERT INTO pets
 VALUES (1, 'Sylvanas', 'Cat', 'Norwegian Forest Cat', 3),
        (2, 'Thrall', 'Cat', 'Ragdoll', 4),
-       (3, 'Illidian', 'Dog', 'Golden Retriever', 4),
+       (3, 'Illidan', 'Dog', 'Golden Retriever', 4),
        (4, 'Jaina', 'Rabbit', 'Dwarf Lop', 1),
        (5, 'Anduin', 'Bird', 'Parrot', 5),
        (6, 'Guldan', 'Cat', 'Maine Coon', 2),
