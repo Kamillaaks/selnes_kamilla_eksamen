@@ -35,3 +35,24 @@ class Database:
             with connection.cursor() as cursor:
                 cursor.execute(sql)
                 return cursor.fetchall()
+
+    def get_pets(self):
+        sql = (
+            "SELECT pet_id, name "
+            "FROM pets "
+        )
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql)
+                return cursor.fetchall()
+
+    def get_rooms(self):
+        sql = (
+            "SELECT room_id, room_number "
+            "FROM rooms "
+            "ORDER BY CAST(room_number AS UNSIGNED) "
+        )
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql)
+                return cursor.fetchall()

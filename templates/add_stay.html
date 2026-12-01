@@ -5,22 +5,22 @@
     <title>Legg til opphold</title>
 </head>
 <body>
-    <form action="/add_stay" method="post">
+    <form action="{{ url_for('add_stay') }}" method="post">
         <nav>
-            <a href="/">Hjem</a>
+            <a href="{{ url_for('index') }}">Hjem</a>
         </nav>
-        <f1>Legg til opphold</f1>
+        <h1>Legg til opphold</h1>
         <label for="pet">Velg eksisterende kjæledyr:</label>
         <select name="pet" id="pet" required>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
+            {% for pet_id, name in pets %}
+            <option value="{{ pet_id }}">{{ name }}</option>
+            {% endfor %}
         </select>
         <label for="room">Velg eksisterende rom:</label>
         <select name="room" id="room" required>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
+            {% for room_id, room_number in rooms %}
+            <option value="{{ room_id }}">{{ room_number }}</option>
+            {% endfor %}
         </select>
         <label for="checkIn">Velg innsjekkingsdato</label>
         <input type="date" name="checkIn" id="checkIn" required>
