@@ -20,6 +20,19 @@ def index():
 def add_stay():
     pets = db.get_pets()
     rooms = db.get_rooms()
+
+    pet_ids = []
+    for ids in pets:
+        pet = ids[0]
+        pet_ids.append(pet)
+
+    room_ids = []
+    for ids in rooms:
+        room = ids[0]
+        room_ids.append(room)
+
+
+
     error_msg = None
 
     if request.method == "POST":
@@ -32,11 +45,18 @@ def add_stay():
             error_msg = "Alle feltene må fylles ut"
         else:
             try:
-                check_in_date = date.fromisoformat(check_in)
-                check_out_date = date.fromisoformat(check_out)
-                if check_in_date >= check_out_date:
-                     error_msg = "Utsjekkingsdatoen må være etter innsjekkingsdatoen."
+                pet_id_int = int(pet_id)
+                room_id_int = int(room_id)
+                if pet_id_int not in pet_ids or room_id_int not in room_ids:
+                    error_msg = "Ugyldig ID"
+                else:
+                    check_in_date = date.fromisoformat(check_in)
+                    check_out_date = date.fromisoformat(check_out)
+                    if check_in_date >= check_out_date:
+                        error_msg = "Utsjekkingsdatoen må være etter innsjekkingsdatoen."
             except ValueError:
-                error_msg = "En eller begge datoene er ugyldige."
+                error_msg = "En eller flere ID-er eller datoer er ugyldige."
 
     return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
+
+
