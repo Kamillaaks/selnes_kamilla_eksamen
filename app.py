@@ -28,8 +28,6 @@ def add_stay():
         check_in = request.form.get("checkIn")
         check_out = request.form.get("checkOut")
 
-        print(pet_id, room_id, check_in, check_out)
-
         if not pet_id or not room_id or not check_in or not check_out:
             error_msg = "Alle feltene må fylles ut"
         else:
