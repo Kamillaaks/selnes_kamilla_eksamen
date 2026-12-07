@@ -76,3 +76,23 @@ class Database:
             with connection.cursor() as cursor:
                 cursor.execute(sql, params)
                 return cursor.fetchall()
+
+    def insert_stay(self, pet_id, room_id, check_in, check_out):
+        sql = (
+            "INSERT INTO stays "
+            "(pet_id, room_id, check_in, check_out) "
+            "VALUES (%(pet_id)s, %(room_id)s, %(check_in)s, %(check_out)s) "
+        )
+
+        params = {
+            "pet_id": pet_id,
+            "room_id": room_id,
+            "check_in": check_in,
+            "check_out": check_out,
+        }
+
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                connection.commit()
+
