@@ -1,6 +1,7 @@
 from flask import Flask
 from flask import render_template
 from flask import request
+from flask import redirect, url_for
 
 from datetime import date
 
@@ -60,6 +61,9 @@ def add_stay():
             if overlapping_stays:
                 error_msg = "Rommet er opptatt i den valgte perioden"
 
-    return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
+        if error_msg is None:
+            db.insert_stay(pet_id_int, room_id_int, check_in_date, check_out_date)
+            return redirect(url_for('index'))
 
+    return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
 
