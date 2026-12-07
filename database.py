@@ -56,3 +56,23 @@ class Database:
             with connection.cursor() as cursor:
                 cursor.execute(sql)
                 return cursor.fetchall()
+
+    def check_room_availability(self, room_id, check_in, check_out):
+        sql = (
+            "SELECT room_id, check_in, check_out "
+            "FROM stays "
+            "WHERE room_id = %(room_id)s "
+            "AND check_in < %(check_out)s "
+            "AND check_out > %(check_in)s "
+        )
+
+        params = {
+            "room_id": room_id,
+            "check_in": check_in,
+            "check_out": check_out,
+        }
+
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                return cursor.fetchall()
