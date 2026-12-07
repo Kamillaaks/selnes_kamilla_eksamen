@@ -31,8 +31,6 @@ def add_stay():
         room = ids[0]
         room_ids.append(room)
 
-
-
     error_msg = None
 
     if request.method == "POST":
@@ -56,6 +54,11 @@ def add_stay():
                         error_msg = "Utsjekkingsdatoen må være etter innsjekkingsdatoen."
             except ValueError:
                 error_msg = "En eller flere ID-er eller datoer er ugyldige."
+
+        if error_msg is None:
+            overlapping_stays = db.check_room_availability(room_id_int, check_in_date, check_out_date)
+            if overlapping_stays:
+                error_msg = "Rommet er opptatt i den valgte perioden"
 
     return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
 
