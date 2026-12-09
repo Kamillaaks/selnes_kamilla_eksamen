@@ -28,7 +28,7 @@
                     <td>{{ room_number }}</td>
                     <td>{{ check_in }}</td>
                     <td>{{ check_out }}</td>
-                    <td>{{ stay_id }}</td>
+                    <td><a href="{{ url_for('edit_stay', stay_id=stay_id)}}">Rediger</a></td>
                 </tr>
                 {% endfor %}
         </table>

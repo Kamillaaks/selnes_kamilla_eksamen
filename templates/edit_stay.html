@@ -5,27 +5,28 @@
     <title>Rediger opphold</title>
 </head>
 <body>
-    <form action="/edit_stay" method="post">
+    <form action="{{ url_for('edit_stay') }}" method="post">
         <nav>
-            <a href="/">Hjem</a>
+            <a href="{{ url_for('index') }}">Hjem</a>
         </nav>
         <h1>Rediger opphold</h1>
         <label for="pet">Endre kjæledyr:</label>
         <select name="pet" id="pet" required>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
+            {% for pet_id, name in pets %}
+            <option value="{{ pet_id }}" {%  if pet_id == stay[1] %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
         </select>
+
         <label for="room">Endre rom:</label>
         <select name="room" id="room" required>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
+            {% for room_id, room_number in rooms %}
+            <option value="{{ room_id }}" {% if room_id == stay[2] %}selected{% endif %}>{{ room_number }}</option>
+            {% endfor %}
         </select>
         <label for="checkIn">Rediger innsjekkingsdato</label>
-        <input type="date" name="checkIn" id="checkIn" required>
+        <input type="date" value="{{ stay[3] }}" name="checkIn" id="checkIn" required>
         <label for="checkOut">Rediger utsjekkingsdato</label>
-        <input type="date" name="checkOut" id="checkOut" required>
+        <input type="date" value="{{ stay[4] }}" name="checkOut" id="checkOut" required>
         <button>Lagre endringer</button>
     </form>
 

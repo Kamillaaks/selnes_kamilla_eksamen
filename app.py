@@ -1,7 +1,7 @@
 from flask import Flask
 from flask import render_template
 from flask import request
-from flask import redirect, url_for
+from flask import redirect, url_for, abort
 
 from datetime import date
 
@@ -66,4 +66,25 @@ def add_stay():
             return redirect(url_for('index'))
 
     return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
+
+@app.route("/edit/<int:stay_id>", methods=["GET"])
+def edit_stay(stay_id):
+    stay = db.get_stay(stay_id)
+    if stay is None:
+        abort(404)
+
+    pets = db.get_pets()
+    rooms = db.get_rooms()
+
+    pet_ids = []
+    for ids in pets:
+        pet = ids[0]
+        pet_ids.append(pet)
+
+    room_ids= []
+    for ids in rooms:
+        room = ids[0]
+        room_ids.append(room)
+
+    return render_template("edit_stay.html", stay=stay, pets=pets, rooms=rooms)
 
