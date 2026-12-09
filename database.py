@@ -96,3 +96,19 @@ class Database:
                 cursor.execute(sql, params)
                 connection.commit()
 
+    def get_stay(self, stay_id):
+        sql = (
+            "SELECT stay_id, pet_id, room_id, check_in, check_out "
+            "FROM stays "
+            "WHERE stay_id = %(stay_id)s "
+        )
+
+        params = {
+            "stay_id": stay_id,
+        }
+
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                return cursor.fetchone()
+
