@@ -11,6 +11,30 @@ app = Flask(__name__)
 
 db = Database()
 
+def validate_stay(pet_id, room_id, check_in, check_out, pet_ids, room_ids):
+    error_msg = None
+
+    if not pet_id or not room_id or not check_in or not check_out:
+        error_msg = "Alle feltene må fylles ut"
+    else:
+        try:
+            pet_id_int = int(pet_id)
+            room_id_int = int(room_id)
+            if pet_id_int not in pet_ids or room_id_int not in room_ids:
+                error_msg = "Ugyldig ID"
+            else:
+                check_in_date = date.fromisoformat(check_in)
+                check_out_date = date.fromisoformat(check_out)
+                if check_in_date >= check_out_date:
+                    error_msg = "Utsjekkingsdatoen må være etter innsjekkingsdatoen."
+        except ValueError:
+            error_msg = "En eller flere ID-er eller datoer er ugyldige."
+
+    if error_msg is None:
+        return (None, (pet_id_int, room_id_int, check_in_date, check_out_date))
+    else:
+        return (error_msg, None)
+
 @app.route("/")
 def index():
     stays = db.get_stays()
@@ -40,23 +64,10 @@ def add_stay():
         check_in = request.form.get("checkIn")
         check_out = request.form.get("checkOut")
 
-        if not pet_id or not room_id or not check_in or not check_out:
-            error_msg = "Alle feltene må fylles ut"
-        else:
-            try:
-                pet_id_int = int(pet_id)
-                room_id_int = int(room_id)
-                if pet_id_int not in pet_ids or room_id_int not in room_ids:
-                    error_msg = "Ugyldig ID"
-                else:
-                    check_in_date = date.fromisoformat(check_in)
-                    check_out_date = date.fromisoformat(check_out)
-                    if check_in_date >= check_out_date:
-                        error_msg = "Utsjekkingsdatoen må være etter innsjekkingsdatoen."
-            except ValueError:
-                error_msg = "En eller flere ID-er eller datoer er ugyldige."
+        error_msg, validated_values = validate_stay(pet_id, room_id, check_in, check_out, pet_ids, room_ids)
 
         if error_msg is None:
+            pet_id_int, room_id_int, check_in_date, check_out_date = validated_values
             overlapping_stays = db.check_room_availability(room_id_int, check_in_date, check_out_date)
             if overlapping_stays:
                 error_msg = "Rommet er opptatt i den valgte perioden"
