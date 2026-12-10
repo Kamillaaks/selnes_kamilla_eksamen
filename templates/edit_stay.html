@@ -11,12 +11,12 @@
         </nav>
         <h1>Rediger opphold</h1>
         {% if error_msg %}
-        <p>{{ error_msg }}</p>
+            <p>{{ error_msg }}</p>
         {% endif %}
         <label for="pet">Endre kjæledyr:</label>
         <select name="pet" id="pet" required>
             {% for pet_id, name in pets %}
-            <option value="{{ pet_id }}" {%  if pet_id == stay[1] %}selected{% endif %}>{{ name }}</option>
+            <option value="{{ pet_id }}" {% if pet_id == stay[1] %}selected{% endif %}>{{ name }}</option>
             {% endfor %}
         </select>
 
