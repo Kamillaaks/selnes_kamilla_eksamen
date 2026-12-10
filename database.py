@@ -23,6 +23,7 @@ class Database:
         else:
             return cnx
 
+
     def get_stays(self):
         sql = (
             "SELECT s.stay_id,s.check_in, s.check_out, p.name AS pet_name, o.name AS owner_name, r.room_number "
@@ -46,6 +47,7 @@ class Database:
                 cursor.execute(sql)
                 return cursor.fetchall()
 
+
     def get_rooms(self):
         sql = (
             "SELECT room_id, room_number "
@@ -56,6 +58,7 @@ class Database:
             with connection.cursor() as cursor:
                 cursor.execute(sql)
                 return cursor.fetchall()
+
 
     def check_room_availability(self, room_id, check_in, check_out, stay_id = None):
         sql = (
@@ -84,6 +87,7 @@ class Database:
                 cursor.execute(sql, params)
                 return cursor.fetchall()
 
+
     def insert_stay(self, pet_id, room_id, check_in, check_out):
         sql = (
             "INSERT INTO stays "
@@ -102,6 +106,7 @@ class Database:
             with connection.cursor() as cursor:
                 cursor.execute(sql, params)
                 connection.commit()
+
 
     def get_stay(self, stay_id):
         sql = (
@@ -140,3 +145,18 @@ class Database:
                 cursor.execute(sql, params)
                 connection.commit()
 
+
+    def delete_stay(self, stay_id):
+        sql = (
+            "DELETE FROM stays "
+            "WHERE stay_id = %(stay_id)s "
+        )
+
+        params = {
+            "stay_id": stay_id
+        }
+
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                connection.commit()

@@ -119,3 +119,12 @@ def edit_stay(stay_id):
 
     return render_template("edit_stay.html", stay=stay, pets=pets, rooms=rooms, error_msg=error_msg)
 
+@app.route("/delete/<int:stay_id>", methods = ["POST"])
+def delete_stay(stay_id):
+        stay = db.get_stay(stay_id)
+
+        if stay is None:
+            abort(404)
+
+        db.delete_stay(stay_id)
+        return redirect(url_for('index'))
