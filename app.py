@@ -92,7 +92,7 @@ def edit_stay(stay_id):
         pet = ids[0]
         pet_ids.append(pet)
 
-    room_ids= []
+    room_ids = []
     for ids in rooms:
         room = ids[0]
         room_ids.append(room)
@@ -114,17 +114,18 @@ def edit_stay(stay_id):
                 error_msg = "Rommet er opptatt i den valgte perioden"
 
         if error_msg is None:
-            db.update_stay(stay_id, pet_id_int, room_id_int, check_out_date, check_in_date)
+            db.update_stay(stay_id, pet_id_int, room_id_int, check_in_date, check_out_date)
             return redirect(url_for('index'))
 
     return render_template("edit_stay.html", stay=stay, pets=pets, rooms=rooms, error_msg=error_msg)
 
-@app.route("/delete/<int:stay_id>", methods = ["POST"])
+@app.route("/delete/<int:stay_id>", methods=["POST"])
 def delete_stay(stay_id):
-        stay = db.get_stay(stay_id)
+    stay = db.get_stay(stay_id)
 
-        if stay is None:
-            abort(404)
+    if stay is None:
+        abort(404)
 
-        db.delete_stay(stay_id)
-        return redirect(url_for('index'))
+    db.delete_stay(stay_id)
+    return redirect(url_for('index'))
+
