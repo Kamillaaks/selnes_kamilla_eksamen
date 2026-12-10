@@ -1,0 +1,147 @@
+:root {
+  --bg-main: #FDF8F5;
+  --bg-soft: #F3EDE8;
+
+  --accent-peach: #E8A598;
+  --accent-burgundy: #8C3A3A;
+  --accent-sage: #A3B18A;
+  --accent-mustard: #E0B04B;
+  --accent-golden: #fdf8e1;
+
+  --text-main: #3A2E2A;
+  --white: #ffffff;
+}
+
+
+body {
+    padding: 0;
+    margin: 0;
+
+    background-color: var(--accent-golden);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+}
+
+.header {
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    top: 0;
+    z-index: 100;
+
+    background-color: var(--accent-mustard);
+}
+
+.header h1 {
+    margin: 0;
+}
+
+input, select {
+    padding: 10px 12px;
+    border: 1px solid var(--accent-sage);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--white);
+    color: var(--text-main);
+}
+
+.stay-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--bg-main);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--accent-sage)
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: var(--bg-soft)
+}
+
+tr:nth-child(odd) {
+    background-color: var(--bg-main)
+}
+
+td {
+    border-bottom: 1px solid var(--bg-main)
+}
+
+a {
+    color: var(--accent-burgundy);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    color: var(--accent-burgundy);
+    font-weight: 600;
+}
+
+.table-container {
+    width: 90%;
+    margin: 30px auto;
+    margin-bottom: 40px;
+
+    max-width: 1200px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    background: var(--accent-peach);
+    color: var(--text-main);
+    font_family: inherit;
+    text-decoration: none;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    margin-top: 0px;
+}
+
+.save-button {
+    background-color: var(--accent-sage);
+    color: var(--text-main);
+}
+
+.delete-button {
+    background-color: var(--accent-burgundy);
+    color: var(--white);
+}

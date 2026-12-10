@@ -3,38 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <title>Rediger opphold</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <form action="{{ url_for('edit_stay', stay_id=stay[0]) }}" method="post">
-        <nav>
-            <a href="{{ url_for('index') }}">Hjem</a>
-        </nav>
-        <h1>Rediger opphold</h1>
-        {% if error_msg %}
-            <p>{{ error_msg }}</p>
-        {% endif %}
-        <label for="pet">Endre kjæledyr:</label>
-        <select name="pet" id="pet" required>
-            {% for pet_id, name in pets %}
-            <option value="{{ pet_id }}" {% if pet_id == stay[1] %}selected{% endif %}>{{ name }}</option>
-            {% endfor %}
-        </select>
+    <nav class="header">
+        <a href="{{ url_for('index') }}">← Hjem</a>
+    </nav>
+    <main>
+        <form action="{{ url_for('edit_stay', stay_id=stay[0]) }}" method="post" class="stay-form">
+            <h1>Rediger opphold</h1>
+            {% if error_msg %}
+                <p class="error-message">{{ error_msg }}</p>
+            {% endif %}
+            <label for="pet">Endre kjæledyr:</label>
+            <select name="pet" id="pet" required>
+                {% for pet_id, name in pets %}
+                <option value="{{ pet_id }}" {% if pet_id == stay[1] %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
 
-        <label for="room">Endre rom:</label>
-        <select name="room" id="room" required>
-            {% for room_id, room_number in rooms %}
-            <option value="{{ room_id }}" {% if room_id == stay[2] %}selected{% endif %}>{{ room_number }}</option>
-            {% endfor %}
-        </select>
-        <label for="checkIn">Rediger innsjekkingsdato</label>
-        <input type="date" value="{{ stay[3] }}" name="checkIn" id="checkIn" required>
-        <label for="checkOut">Rediger utsjekkingsdato</label>
-        <input type="date" value="{{ stay[4] }}" name="checkOut" id="checkOut" required>
-        <button>Lagre endringer</button>
-    </form>
+            <label for="room">Endre rom:</label>
+            <select name="room" id="room" required>
+                {% for room_id, room_number in rooms %}
+                <option value="{{ room_id }}" {% if room_id == stay[2] %}selected{% endif %}>{{ room_number }}</option>
+                {% endfor %}
+            </select>
+            <label for="checkIn">Rediger innsjekkingsdato</label>
+            <input type="date" value="{{ stay[3] }}" name="checkIn" id="checkIn" required>
+            <label for="checkOut">Rediger utsjekkingsdato</label>
+            <input type="date" value="{{ stay[4] }}" name="checkOut" id="checkOut" required>
+            <button class="button save-button">Lagre endringer</button>
+        </form>
 
-    <form action="{{ url_for('delete_stay', stay_id=stay[0]) }}" method="post" onsubmit="return confirm('Er du sikker på at du vil slette oppholdet?')">
-        <button>Slett opphold</button>
-    </form>
+        <form action="{{ url_for('delete_stay', stay_id=stay[0]) }}" method="post" onsubmit="return confirm('Er du sikker på at du vil slette oppholdet?')" class="stay-form">
+            <button class="button delete-button">Slett opphold</button>
+        </form>
+    </main>
 </body>
 </html>
