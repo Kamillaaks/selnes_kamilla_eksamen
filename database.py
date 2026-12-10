@@ -112,3 +112,24 @@ class Database:
                 cursor.execute(sql, params)
                 return cursor.fetchone()
 
+
+    def update_stay(self, stay_id, pet_id, room_id, check_in, check_out):
+        sql = (
+            "UPDATE stays "
+            "SET pet_id = %(pet_id)s, room_id = %(room_id)s, check_in = %(check_in)s, check_out = %(check_out)s "
+            "WHERE stay_id = %(stay_id)s "
+        )
+
+        params = {
+            "stay_id": stay_id,
+            "pet_id": pet_id,
+            "room_id": room_id,
+            "check_in": check_in,
+            "check_out": check_out,
+        }
+
+        with self.connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                connection.commit()
+
