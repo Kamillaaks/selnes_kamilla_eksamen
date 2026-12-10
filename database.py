@@ -57,7 +57,7 @@ class Database:
                 cursor.execute(sql)
                 return cursor.fetchall()
 
-    def check_room_availability(self, room_id, check_in, check_out):
+    def check_room_availability(self, room_id, check_in, check_out, stay_id = None):
         sql = (
             "SELECT room_id, check_in, check_out "
             "FROM stays "
@@ -71,6 +71,13 @@ class Database:
             "check_in": check_in,
             "check_out": check_out,
         }
+
+        if stay_id is not None:
+            sql += (
+                "AND stay_id != %(stay_id)s "
+            )
+
+            params["stay_id"] = stay_id
 
         with self.connect() as connection:
             with connection.cursor() as cursor:

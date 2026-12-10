@@ -78,7 +78,7 @@ def add_stay():
 
     return render_template("add_stay.html", pets=pets, rooms=rooms, error_msg=error_msg)
 
-@app.route("/edit/<int:stay_id>", methods=["GET"])
+@app.route("/edit/<int:stay_id>", methods=["GET", "POST"])
 def edit_stay(stay_id):
     stay = db.get_stay(stay_id)
     if stay is None:
@@ -97,5 +97,25 @@ def edit_stay(stay_id):
         room = ids[0]
         room_ids.append(room)
 
-    return render_template("edit_stay.html", stay=stay, pets=pets, rooms=rooms)
+    error_msg = None
+
+    if request.method == "POST":
+        pet_id = request.form.get("pet")
+        room_id = request.form.get("room")
+        check_in = request.form.get("checkIn")
+        check_out = request.form.get("checkOut")
+
+        error_msg, validated_values = validate_stay(pet_id, room_id, check_in, check_out, pet_ids, room_ids)
+
+        if error_msg is None:
+            pet_id_int, room_id_int, check_in_date, check_out_date = validated_values
+            overlapping_stays = db.check_room_availability(room_id_int, check_in_date, check_out_date, stay_id)
+            if overlapping_stays:
+                error_msg = "Rommet er opptatt i den valgte perioden"
+
+        if error_msg is None:
+            db.update_stay(stay_id, pet_id_int, room_id_int, check_out_date, check_in_date)
+            return redirect(url_for('index'))
+
+    return render_template("edit_stay.html", stay=stay, pets=pets, rooms=rooms, error_msg=error_msg)
 
