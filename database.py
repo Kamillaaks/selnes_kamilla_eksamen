@@ -30,6 +30,7 @@ class Database:
             "JOIN pets AS p ON s.pet_id = p.pet_id "
             "JOIN owners AS o ON p.owner_id = o.owner_id "
             "JOIN rooms AS r ON s.room_id = r.room_id "
+            "ORDER BY s.check_in DESC "
         )
         with self.connect() as connection:
             with connection.cursor() as cursor:
